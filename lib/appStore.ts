@@ -50,7 +50,16 @@ export async function getAppStoreInfo(
 
   for (const result of results) {
     if (!result) continue;
-    if (!meta) meta = result;
+    // Apple caches each storefront for up to a day, so after a release some
+    // still answer with the old version. Keep the newest; a tie keeps the
+    // earlier storefront.
+    if (
+      !meta ||
+      (result.currentVersionReleaseDate ?? "") >
+        (meta.currentVersionReleaseDate ?? "")
+    ) {
+      meta = result;
+    }
     const count = result.userRatingCount ?? 0;
     if (count > 0) {
       totalRatings += count;
