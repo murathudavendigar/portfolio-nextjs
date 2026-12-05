@@ -22,7 +22,7 @@ import {
 describe("projects loader", () => {
   it("loads all projects with unique slugs", () => {
     const projects = getProjects();
-    expect(projects.length).toBe(projectsData.length);
+    expect(projects.length).toBe(projectsData.projects.length);
     const slugs = projects.map((p) => p.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
   });

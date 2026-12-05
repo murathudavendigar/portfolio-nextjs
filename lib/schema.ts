@@ -173,7 +173,7 @@ export function workSchema(project: {
   name: string;
   description: string;
   slug: string;
-  github: string;
+  github?: string;
   url: string;
   img?: string;
   appStoreUrl?: string;

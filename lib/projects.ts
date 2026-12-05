@@ -1,7 +1,8 @@
 import projectsData from "@/data/projects.json";
 import type { Projects as ProjectType } from "@/types";
 
-const allProjects = projectsData as ProjectType[];
+// Wrapped in { projects } because the Keystatic editor saves a JSON object.
+const allProjects = projectsData.projects as ProjectType[];
 
 /**
  * Homepage Featured spine = strongest shipped products that prove the brand

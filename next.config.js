@@ -4,14 +4,14 @@
 // `next dev` needs eval and a websocket for React refresh; production does not.
 const isDev = process.env.NODE_ENV !== "production";
 
-const csp = [
+const cspParts = (extraConnect = "") => [
   "default-src 'self'",
   // Next.js inlines its RSC payload; static pages cannot carry a nonce.
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://static.cloudflareinsights.com https://challenges.cloudflare.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  `connect-src 'self' https://cloudflareinsights.com${isDev ? " ws:" : ""}`,
+  `connect-src 'self' https://cloudflareinsights.com${extraConnect}${isDev ? " ws:" : ""}`,
   // Turnstile on the contact form renders in an iframe from this origin.
   "frame-src https://challenges.cloudflare.com",
   "worker-src 'self' blob:",
@@ -21,7 +21,11 @@ const csp = [
   "form-action 'self'",
   "frame-ancestors 'self'",
   "upgrade-insecure-requests",
-].join("; ");
+];
+const csp = cspParts().join("; ");
+// The Keystatic editor (/keystatic) reads and commits content through the
+// GitHub API from the browser.
+const editorCsp = cspParts(" https://api.github.com").join("; ");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -119,6 +123,17 @@ const nextConfig = {
           },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
         ],
+      },
+      {
+        source: "/keystatic/:path*",
+        headers: [
+          { key: "Content-Security-Policy", value: editorCsp },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
+      {
+        source: "/api/keystatic/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
     ];
   },

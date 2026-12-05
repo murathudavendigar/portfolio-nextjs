@@ -60,3 +60,6 @@ installation.txt
 # résumé: private details and the applications copy stay local
 scripts/resume.private.json
 /resume-private/
+
+# Keystatic GitHub App setup writes its OAuth secrets here.
+.env

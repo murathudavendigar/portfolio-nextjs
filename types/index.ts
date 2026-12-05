@@ -19,7 +19,7 @@ export type Projects = {
   /** Direct installer/download link; when set it becomes the primary CTA and url becomes "Website". */
   downloadUrl?: string;
   language: string;
-  github: string;
+  github?: string;
   tier: ProjectTier;
   stack?: string[];
   problem?: string;
