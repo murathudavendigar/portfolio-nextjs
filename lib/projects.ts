@@ -13,8 +13,7 @@ const allProjects = projectsData as ProjectType[];
 export const HOMEPAGE_FEATURED_SLUGS = [
   "daily-skyline",
   "courai",
-  // choose-game left out while its site is offline (2026-11-16); its demo
-  // still plays on /work/choose-game.
+  "choose-game",
   "autoinvoice-pro",
   "codebrief",
   "nodezero",

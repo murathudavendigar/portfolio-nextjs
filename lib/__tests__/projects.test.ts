@@ -56,12 +56,14 @@ describe("selected vs earlier split", () => {
 
   it("counts store apps, downloads and sites that are up as live", () => {
     const live = getLiveProjects().map((p) => p.slug);
-    // Courai's website is offline but the App Store app is live.
     expect(live).toContain("courai");
     expect(live).toContain("daily-skyline");
-    // Web-only products whose site is down are not live.
-    expect(live).not.toContain("choose-game");
-    expect(live).not.toContain("haberai");
+    expect(live).toContain("choose-game");
+    // A web-only product whose site is down is not live, but a store app is.
+    const haberai = getProject("haberai")!;
+    expect(isLiveProduct(haberai)).toBe(true);
+    expect(isLiveProduct({ ...haberai, offline: true })).toBe(false);
+    expect(isLiveProduct({ ...getProject("courai")!, offline: true })).toBe(true);
   });
 
   it("keeps products that are not live off the homepage Featured spine", () => {
@@ -159,11 +161,9 @@ describe("selected vs earlier split", () => {
 
   it("hides the site button while a project is marked offline", () => {
     const haberai = getProject("haberai")!;
-    expect(haberai.offline).toBe(true);
-    expect(projectPrimaryCta(haberai)).toBeNull();
-    expect(
-      projectPrimaryCta({ ...haberai, offline: false })?.label,
-    ).toBe("Visit site");
+    expect(haberai.offline).toBeFalsy();
+    expect(projectPrimaryCta({ ...haberai, offline: true })).toBeNull();
+    expect(projectPrimaryCta(haberai)?.label).toBe("Visit site");
   });
 
   it("keeps local covers on selected and earlier work that still ships media", () => {
