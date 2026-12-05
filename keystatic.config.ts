@@ -68,7 +68,15 @@ export default config({
           label: "Author",
           defaultValue: "Murat Hüdavendigâr Öncü",
         }),
-        content: fields.mdx({ label: "Content", extension: "md" }),
+        content: fields.mdx({
+          label: "Content",
+          extension: "md",
+          options: {
+            // Uploaded images go to public/img/blog; existing posts link to
+            // remote image URLs, which keep working as they are.
+            image: { directory: "public/img/blog", publicPath: "/img/blog/" },
+          },
+        }),
       },
     }),
   },

@@ -4,7 +4,7 @@
 // `next dev` needs eval and a websocket for React refresh; production does not.
 const isDev = process.env.NODE_ENV !== "production";
 
-const cspParts = (extraConnect = "") => [
+const cspParts = (extraConnect = "", extraFormAction = "") => [
   "default-src 'self'",
   // Next.js inlines its RSC payload; static pages cannot carry a nonce.
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://static.cloudflareinsights.com https://challenges.cloudflare.com`,
@@ -18,14 +18,14 @@ const cspParts = (extraConnect = "") => [
   "manifest-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self'",
+  `form-action 'self'${extraFormAction}`,
   "frame-ancestors 'self'",
   "upgrade-insecure-requests",
 ];
 const csp = cspParts().join("; ");
 // The Keystatic editor (/keystatic) reads and commits content through the
-// GitHub API from the browser.
-const editorCsp = cspParts(" https://api.github.com").join("; ");
+// GitHub API from the browser; its one-time setup posts a form to github.com.
+const editorCsp = cspParts(" https://api.github.com", " https://github.com").join("; ");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
