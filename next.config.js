@@ -25,7 +25,16 @@ const cspParts = (extraConnect = "", extraFormAction = "") => [
 const csp = cspParts().join("; ");
 // The Keystatic editor (/keystatic) reads and commits content through the
 // GitHub API from the browser; its one-time setup posts a form to github.com.
-const editorCsp = cspParts(" https://api.github.com", " https://github.com").join("; ");
+// Its UI font (Inter) loads from Google Fonts.
+const editorCsp = cspParts(" https://api.github.com", " https://github.com")
+  .map((part) =>
+    part.startsWith("style-src ")
+      ? `${part} https://fonts.googleapis.com`
+      : part.startsWith("font-src ")
+        ? `${part} https://fonts.gstatic.com`
+        : part,
+  )
+  .join("; ");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {

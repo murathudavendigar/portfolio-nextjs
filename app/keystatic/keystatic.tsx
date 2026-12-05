@@ -15,7 +15,16 @@ export default function KeystaticApp() {
   useEffect(() => setMounted(true), []);
   if (!mounted) return null;
   return createPortal(
-    <div className="fixed inset-0 z-[1000] overflow-auto bg-white text-black">
+    // Keystatic's own theme variables, so its light and dark schemes both work
+    // and the site's font and colours do not leak in.
+    <div
+      className="fixed inset-0 z-[1000] overflow-auto"
+      style={{
+        background: "var(--kui-color-background-canvas)",
+        color: "var(--kui-color-foreground-neutral)",
+        fontFamily: "var(--kui-typography-font-family-base)",
+      }}
+    >
       <Editor />
     </div>,
     document.body,
